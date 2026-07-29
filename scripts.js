@@ -52,9 +52,43 @@ const products = [
   {"id": 50, "name": "Cooling Towel", "price": 10.00, "category": "Sports", "description": "Instant relief microfiber towel ideal for running, gym, and outdoor sports."}
 ]
 
-const productGallery = document.getElementById("productGallery");
+const body = document.querySelector("body");
+
+let header;
+let main;
+let cartAccordian;
+const arrowUp = "" 
+const accordianIcon = "&#8964;" 
+
+function renderStructure(){
+
+    header = document.createElement("header");
+    const totalHeading = document.createElement("span");
+    totalHeading.textContent = "Total:";
+    const total = document.createElement("span");
+    total.textContent = "0";
+    header.append(totalHeading, total);
+
+    main = document.createElement("main");
+    body.append(header, main);
+    
+  
+
+}
 
 function renderProducts(){
+
+      // main heading
+    const h2 = document.createElement("h2");
+    h2.textContent = "Products";
+    h2.setAttribute("class", "h2");
+
+    // main productGallery
+    const productGallery = document.createElement("div");
+    productGallery.setAttribute("id", "productGallery");
+
+ 
+    main.append(h2, productGallery)
 
     let fragment = document.createDocumentFragment();
 
@@ -109,10 +143,39 @@ function renderProducts(){
 
     productGallery.appendChild(fragment);
 
+    
+
 }
 
-renderProducts();
+function renderCartAccordian(){
 
+    cartAccordian  = document.createElement("div");
+    cartAccordian.setAttribute("id", "cart");
+
+    const cartHeader =  document.createElement("div");
+    cartHeader.setAttribute("id","cart-header");
+   
+    const h4 =  document.createElement("h4");
+    h4.textContent = "Cart";
+    const span =  document.createElement("span");
+    span.textContent = "(0)";
+    h4.append(span);
+    const headerSpan =  document.createElement("span");
+    headerSpan.setAttribute("class", "up")
+    headerSpan.innerHTML= accordianIcon
+
+     const cartbody =  document.createElement("div");
+    cartbody.setAttribute("id","cart-body");
+    cartHeader.append(h4, headerSpan)
+
+    cartAccordian.append(cartHeader, cartbody)
+    body.append(cartAccordian)
+}
+
+
+renderStructure();
+renderProducts();
+renderCartAccordian();
 
 
 function handleEvents(event){
@@ -133,8 +196,28 @@ function handleEvents(event){
 
 }
 
+const cartHeader = document.getElementById("cart-header");
+const cartBody = document.getElementById("cart-body");
+
+
+
+function handleAccoridan (event){
+    cartBody.textContent = "lorem ipsom lorem ipsom  lorem ipsom  lorem ipsom  lorem ipsom  lorem ipsom  lorem ipsom lorem ipsom  lorem ipsom  lorem ipsom  lorem ipsom  lorem ipsom ";
+    cartBody.classList.toggle('open')
+    console.log(event.target)
+}
+
+
 
 productGallery.addEventListener("click", handleEvents)
+cartHeader.addEventListener("click", handleAccoridan)
+
+
+
+
+
+
+
 
 
 
